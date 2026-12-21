@@ -1,0 +1,41 @@
+{
+  "name": "qiuyue-app-snowluma",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone third-party Qiuyue OS App (SDK v3) connecting QQ via @snowluma/sdk.",
+  "license": "MIT",
+  "homepage": "https://github.com/dixiatielu/qiuyue-app-snowluma#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dixiatielu/qiuyue-app-snowluma.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dixiatielu/qiuyue-app-snowluma/issues"
+  },
+  "engines": {
+    "node": "^24.22.1 || >=26.12.1"
+  },
+  "scripts": {
+    "sync": "node --use-env-proxy sync-catalog.mjs",
+    "build": "node build.mjs",
+    "check": "tsc -p tsconfig.json",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@snowluma/sdk": "2.4.0",
+    "qiuyue-app-sdk": "^0.1.0",
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "overrides": {
+    "@snowluma/sdk": {
+      "ws": "$ws"
+    }
+  }
+}
